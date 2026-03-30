@@ -177,7 +177,7 @@ Satu flow perekrutan dengan AI agent sebagai co-pilot (bukan decision maker):
 - Sertifikasi sulit diverifikasi secara real-time
 - Freelancer/pekerja kontrak sering di-ghosting atau dibayar telat
 - Reputasi pekerja terkunci di satu platform (LinkedIn, Upwork) — pindah platform = mulai dari nol
-- **hyreMe solve:** Kredensial terverifikasi on-chain via PopCard, Soulbound NFT reputation yang portable dan immutable. Escrow USDC untuk project-based menjamin pembayaran.
+- **hyreMe solve:** Kredensial terverifikasi on-chain via PopCard, Soulbound NFT reputation yang portable dan immutable. Escrow IDRX (stablecoin Rupiah) untuk project-based menjamin pembayaran dalam mata uang lokal.
 
 #### Problem 4: AI Menghilangkan Pekerjaan, Tapi Tidak Ada Yang Membantu Transisi
 - 92 juta pekerjaan global terdisplace, 14% pekerja harus ganti karir (McKinsey)
@@ -861,7 +861,7 @@ Setelah critical mass tercapai, marketplace mulai self-reinforcing:
 ║  ┌─── SOLANA BLOCKCHAIN (5 On-Chain Programs) ────────────────┐  ║
 ║  │                                                       │  ║
 ║  │  💰 Program 1: Escrow (Anchor)                       │  ║
-║  │     → Multi-milestone escrow USDC + dispute flow     │  ║
+║  │     → Multi-milestone escrow IDRX + dispute flow     │  ║
 ║  │     → Auto-release, deadline enforcement, partial pay│  ║
 ║  │                                                       │  ║
 ║  │  🏅 Program 2: Reputation (Anchor + Bubblegum v2)    │  ║
@@ -927,7 +927,7 @@ Setelah critical mass tercapai, marketplace mulai self-reinforcing:
 ║  │  Accounts:                                                  │║
 ║  │  ├── EscrowAccount (PDA per contract)                       │║
 ║  │  ├── MilestoneAccount (PDA per milestone)                   │║
-║  │  ├── VaultTokenAccount (holds USDC)                         │║
+║  │  ├── VaultTokenAccount (holds IDRX)                         │║
 ║  │  └── PlatformFeeAccount (collects 5%)                       │║
 ║  └─────────────────────────────────────────────────────────────┘║
 ║                                                                  ║
@@ -1081,12 +1081,25 @@ Solana Development Stack hyreMe:
 │
 ├── 💰 PAYMENT & TOKEN LAYER
 │   │
-│   ├── SPL Token (USDC)
-│   │   → Standard token program untuk handle USDC
-│   │   → Dipakai di escrow untuk lock/release payment
+│   ├── SPL Token (IDRX — Stablecoin Rupiah)
+│   │   → IDRX: stablecoin pegged 1:1 ke Rupiah Indonesia
+│   │   → Diaudit CertiK, fully regulated, 40K+ pengguna
+│   │   → Sudah MoU dengan Solana Superteam Indonesia
+│   │   → Pekerja Indonesia terima bayaran dalam Rupiah digital
+│   │     — tidak terpapar volatilitas crypto atau kurs USD
+│   │   → Kenapa IDRX bukan USDC:
+│   │     ├── Seeker/pekerja Indonesia berpikir dalam Rupiah
+│   │     ├── Tidak perlu konversi USD→IDR (hemat biaya & waktu)
+│   │     ├── Align dengan kedaulatan Rupiah & regulasi BI
+│   │     └── IDRX bisa langsung redeem ke IDR di bank lokal
+│   │
+│   ├── SPL Token (USDC — Untuk Global Payments)
+│   │   → Dipakai saat company luar negeri hire talent Indonesia
+│   │   → Auto-swap USDC→IDRX via DEX on-chain (Jupiter/Raydium)
+│   │   → Seeker tetap terima dalam IDRX (Rupiah), company bayar USD
 │   │
 │   ├── Token Extensions (Token-2022)
-│   │   → Advanced USDC handling:
+│   │   → Advanced IDRX handling:
 │   │   → Transfer Hook — auto-potong platform fee 5% setiap transfer
 │   │   → Confidential Transfers — privacy untuk jumlah pembayaran
 │   │   → Memo requirement — setiap transfer harus punya reason
@@ -1166,7 +1179,7 @@ Contoh Flow: Seeker menyelesaikan project → pembayaran → reputasi update
    ┌─── ESCROW PROGRAM ───────────────────────┐
    │  1. Verify milestone completion           │
    │  2. Calculate: amount - 5% fee            │
-   │  3. Transfer USDC ke seeker wallet        │
+   │  3. Transfer IDRX ke seeker wallet        │
    │  4. Transfer 5% ke platform treasury      │
    │  5. Emit event: MilestoneCompleted        │
    └───────────┬───────────────────────────────┘
@@ -1270,6 +1283,61 @@ Satu klik → signed transaction → application submitted on-chain
 | Reputation update | <$0.01 | $5-20 | Platform database (free tapi terkunci) |
 | **Total per hire cycle** | **<$0.10** | **$50-300** | **$0 tapi slow & unverifiable** |
 
+#### Kenapa IDRX, Bukan USDC?
+
+> **Prinsip: Pekerja Indonesia berpikir dalam Rupiah. Bayar mereka dalam Rupiah digital.**
+
+**Apa itu IDRX?**
+- Stablecoin yang di-peg 1:1 ke Rupiah Indonesia (1 IDRX = Rp 1)
+- Fully regulated, di-audit oleh CertiK, reserves di bank lokal
+- Sudah MoU dengan **Solana Superteam Indonesia** untuk tokenisasi aset berbasis Rupiah
+- 40,000+ pengguna aktif, tersedia di exchange berlisensi Indonesia
+
+**Kenapa bukan USDC/USDT?**
+
+| Aspek | IDRX (Rupiah) | USDC (Dollar) |
+|-------|---------------|---------------|
+| **Denominasi** | Rupiah — bahasa uang pekerja Indonesia | Dollar — asing, perlu konversi mental |
+| **Volatilitas kurs** | Tidak ada — 1 IDRX = Rp 1 selalu | Terpapar fluktuasi USD/IDR (bisa rugi 5-10%) |
+| **Redeem ke bank** | Langsung redeem ke IDR di bank lokal | Perlu konversi USDC→IDR dulu (biaya + waktu) |
+| **Regulasi** | Selaras dengan kedaulatan Rupiah & kebijakan BI | BI secara historis ketat soal transaksi USD domestik |
+| **Presentasi ke juri** | "Kami pakai Rupiah digital — menjaga kedaulatan mata uang" | "Kami pakai Dollar digital" (bisa jadi red flag) |
+| **UX** | "Gaji Rp 15.000.000" — langsung paham | "Gaji 900 USDC" — perlu hitung kurs |
+
+**Payment Flow:**
+
+```
+┌────────────────────────────────────────────────────────────┐
+│  FLOW A: Company Indonesia → Pekerja Indonesia             │
+│                                                            │
+│  Company bayar IDRX → Escrow IDRX → Pekerja terima IDRX  │
+│  → Redeem ke IDR di bank lokal                             │
+│  Semua dalam Rupiah. Simple.                               │
+│                                                            │
+├────────────────────────────────────────────────────────────┤
+│  FLOW B: Company Luar Negeri → Pekerja Indonesia           │
+│  (Phase 2+: Remote Global Jobs)                            │
+│                                                            │
+│  Company bayar USDC → Auto-swap USDC→IDRX via DEX         │
+│  (Jupiter/Raydium) → Escrow IDRX → Pekerja terima IDRX   │
+│  → Redeem ke IDR di bank lokal                             │
+│                                                            │
+│  Company bayar dalam Dollar, pekerja terima dalam Rupiah.  │
+│  Swap otomatis, tidak perlu manual convert.                │
+│                                                            │
+├────────────────────────────────────────────────────────────┤
+│  FLOW C: Pekerja mau terima USDC langsung                  │
+│  (Opsional, untuk yang prefer USD)                         │
+│                                                            │
+│  Pekerja set preference: "Terima dalam USDC"              │
+│  → Escrow USDC → Pekerja terima USDC langsung             │
+│  Flexibility untuk digital nomad / pekerja remote global   │
+└────────────────────────────────────────────────────────────┘
+```
+
+**Pitch ke juri:**
+*"Kami menggunakan IDRX — stablecoin Rupiah Indonesia yang sudah diaudit CertiK dan bekerja sama dengan Solana Superteam Indonesia. Pekerja Indonesia terima bayaran dalam Rupiah digital, bukan Dollar. Ini menjaga kedaulatan mata uang nasional sekaligus memberikan kecepatan blockchain — transfer instan, biaya hampir nol, 24/7. Kalau company luar negeri hire talent Indonesia, mereka bayar USDC yang otomatis di-swap ke IDRX — pekerja kita tetap terima Rupiah."*
+
 ### Prinsip UX: Blockchain Harus "Invisible"
 
 > **"User tidak perlu tahu mereka pakai blockchain. Mereka login pakai email, apply kerja, terima pembayaran — 5 program Solana bekerja di belakang layar."**
@@ -1278,12 +1346,12 @@ Satu klik → signed transaction → application submitted on-chain
 |-----------------|--------------------------|
 | Login pakai email | Privy membuat wallet Solana otomatis |
 | Badge "Verified ✓" di profil | Credential tersertifikasi on-chain via Program 3 (Credential Registry) |
-| Progress bar escrow "Dana Terkunci → Dirilis" | Program 1 (Escrow) mengelola multi-milestone USDC |
+| Progress bar escrow "Dana Terkunci → Dirilis" | Program 1 (Escrow) mengelola multi-milestone IDRX |
 | Kartu reputasi dengan bintang & stats | Program 2 (Reputation) mint Soulbound cNFT, score update otomatis |
 | "Ajukan Dispute" button | Program 4 (Dispute Resolution) buat case, arbitrator di-assign |
 | Riwayat kontrak di dashboard | Program 5 (Job Registry) menyimpan semua hire records immutable |
 | Share lowongan di WhatsApp/Twitter | Solana Blink URL — seeker bisa apply langsung dari link |
-| "Bayar Rp 500.000" button | SPL Token transfer USDC via Program 1, fee auto-potong 5% |
+| "Bayar Rp 500.000" button | SPL Token transfer IDRX via Program 1, fee auto-potong 5% |
 
 **Saat demo ke juri, sampaikan:**
 1. **Login pakai email** → *"Semudah login Instagram — tidak perlu paham crypto"*
@@ -1439,7 +1507,7 @@ interface Job {
   companyLogo: string
   type: 'full-time' | 'part-time' | 'project'
   location: string // e.g. "Jakarta" | "Remote"
-  salary: { min: number; max: number; currency: string } // USDC for project, IDR for FT/PT
+  salary: { min: number; max: number; currency: string } // IDRX for project, IDR for FT/PT
   skills: string[]
   description: string
   postedAt: string // ISO date
@@ -1453,7 +1521,7 @@ interface Talent {
   avatar: string
   title: string // e.g. "Frontend Developer"
   skills: Skill[]
-  hourlyRate: number // USDC
+  hourlyRate: number // IDRX
   rating: number // 0-5
   completedJobs: number
   onTimeRate: number // 0-100%
@@ -1483,7 +1551,7 @@ interface Contract {
   talentName: string
   talentAvatar: string
   type: 'full-time' | 'part-time' | 'project'
-  amount?: number // USDC, only for project-based
+  amount?: number // IDRX, only for project-based
   platformFee?: number // 5%, only for project-based
   status: 'funded' | 'in-progress' | 'delivered' | 'released' | 'hired' | 'active' | 'ended'
   createdAt: string
@@ -1650,7 +1718,7 @@ src/
 
 ### 6. Post a Job (`/post-job`) — Rekruter
 
-- **Prompt-style input** at the top: pre-filled dengan *"Saya butuh Frontend Developer dengan pengalaman React dan Solana, part-time, budget 2000 USDC/bulan"*
+- **Prompt-style input** at the top: pre-filled dengan *"Saya butuh Frontend Developer dengan pengalaman React dan Solana, part-time, budget Rp 30.000.000/bulan"*
 - Below: auto-filled structured fields — title, job type (FT/PT/Project), skills, budget/salary, deadline
 - All fields **pre-filled with mock data** — demo bisa langsung klik tanpa typing
 - "Cari Kandidat" button → navigates to `/match`
@@ -1674,7 +1742,7 @@ Each result shows:
 
 ### 8. Contract & Payment (`/contract`)
 
-- **Escrow** is only for **project-based** jobs — USDC locked upfront, released on delivery, 5% platform fee
+- **Escrow** is only for **project-based** jobs — IDRX locked upfront, released on delivery, 5% platform fee
 - **Full-time / Part-time** jobs — platform handles matching and contract creation only, salary payments are handled outside the platform
 - Contract details card: talent, job, job type, amount, fee (project only)
 - Mock Solana tx preview (for escrow)

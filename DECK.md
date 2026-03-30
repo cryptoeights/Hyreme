@@ -26,7 +26,7 @@ Jutaan warga Indonesia kesulitan mendapatkan pekerjaan:
 
 - AI matching menemukan talenta yang tepat dalam hitungan detik
 - Kredensial terverifikasi on-chain menghilangkan CV palsu
-- Escrow USDC menjamin pembayaran saat pekerjaan selesai
+- Escrow IDRX (stablecoin Rupiah) menjamin pembayaran saat pekerjaan selesai
 - Reputasi Soulbound NFT mengikuti kamu ke mana pun
 - Hanya 5% biaya platform
 
@@ -37,7 +37,7 @@ Lima langkah sederhana:
 
 1. **Deskripsikan** — Posting kebutuhan kamu (proyek, full-time, atau part-time)
 2. **Matching** — AI memindai pool talenta dan meranking berdasarkan kompatibilitas
-3. **Kontrak** — Buat kontrak; escrow USDC untuk proyek
+3. **Kontrak** — Buat kontrak; escrow IDRX untuk proyek
 4. **Deliver** — Pekerjaan diselesaikan, milestone di-track on-chain
 5. **Reputasi** — Kedua pihak mendapat reputasi on-chain (Soulbound NFT)
 
@@ -79,7 +79,7 @@ Pembayaran fleksibel untuk berbagai tipe pekerjaan:
 
 | Tipe Pekerjaan | Pembayaran | Biaya Platform |
 |----------------|-----------|---------------|
-| **Project-based** | Escrow USDC — dikunci di awal, dirilis saat deliverables selesai | 5% |
+| **Project-based** | Escrow IDRX — dikunci di awal, dirilis saat deliverables selesai | 5% |
 | **Full-time** | Matching & kontrak di platform, gaji dibayar di luar platform | Gratis |
 | **Part-time** | Matching & kontrak di platform, gaji dibayar di luar platform | Gratis |
 
@@ -130,7 +130,7 @@ Momentum ini tidak akan bertahan lama — yang pertama bergerak akan menang.
 Dibangun di atas Solana untuk kecepatan dan biaya rendah:
 
 - **Blockchain**: Solana — finality cepat, biaya rendah (<$0.01 per tx)
-- **Pembayaran**: Escrow USDC via smart contract
+- **Pembayaran**: Escrow IDRX (stablecoin Rupiah 1:1) via smart contract
 - **Identitas**: Soulbound NFT untuk reputasi, verifikasi kredensial on-chain
 - **Matching**: Vector search + LLM-based AI matching engine
 - **Agent Protocol**: A2A (Agent-to-Agent) communication standard
@@ -144,7 +144,7 @@ Dibangun di atas Solana untuk kecepatan dan biaya rendah:
 |-------|--------|--------|--------|
 | Biaya platform | 20% | 20% | 5% |
 | Perekrutan AI agent | Tidak | Tidak | Ya |
-| Kecepatan pembayaran | 14 hari | 14 hari | Instan (USDC) |
+| Kecepatan pembayaran | 14 hari | 14 hari | Instan (IDRX) |
 | Kredensial terverifikasi | Self-reported | Self-reported | On-chain verified |
 | Portabilitas reputasi | Terkunci di platform | Terkunci di platform | Soulbound NFT |
 | AI screening kandidat | Tidak | Tidak | Ya |
@@ -160,7 +160,7 @@ Dibangun di atas Solana untuk kecepatan dan biaya rendah:
 3. Lihat profil talenta — badge terverifikasi, skor kompatibilitas
 4. Post pekerjaan — deskripsikan kebutuhan
 5. AI matching — lihat prosesnya berjalan
-6. Fund escrow — USDC terkunci, kontrak terbuat
+6. Fund escrow — IDRX terkunci, kontrak terbuat
 7. Dashboard — lacak kontrak, lihat reputasi
 
 ---
