@@ -371,6 +371,267 @@ INPUT yang digunakan Job Agent:
 
 ---
 
+### Skill Verification Framework — Bagaimana Agent Tahu Skill Itu Asli?
+
+> **Masalah: 85% HR manager pernah menemukan informasi tidak benar di CV. Kalau agent tidak bisa bedakan skill asli vs overclaim, platform tidak ada bedanya dengan LinkedIn yang self-reported.**
+
+hyreMe menggunakan **5-Layer Verification System** — tidak semua skill bisa diverifikasi dengan cara yang sama, jadi butuh multi-layer:
+
+#### Layer 1: AI-Powered Skill Assessment (Platform-Native Test)
+
+Yang paling bisa dikontrol hyreMe — test langsung di platform:
+
+```
+Seeker claim: "Expert di React"
+                │
+                ▼
+   ┌─── AI SKILL ASSESSMENT ─────────────────────┐
+   │                                              │
+   │  📝 Adaptive Test (AI-generated, anti-cheat) │
+   │  ├── Level 1: Multiple choice (basic)        │
+   │  ├── Level 2: Code challenge (intermediate)  │
+   │  ├── Level 3: Live debugging / build task     │
+   │  └── Level 4: System design (expert)         │
+   │                                              │
+   │  Test adaptif — kalau jawab benar, soal makin │
+   │  sulit. Kalau salah, turun level. Hasil akhir │
+   │  menentukan level: beginner/intermediate/expert│
+   │                                              │
+   │  Anti-cheat:                                  │
+   │  ├── Timer ketat per soal                     │
+   │  ├── AI detect copy-paste dari ChatGPT        │
+   │  │   (analyze typing pattern, response time)  │
+   │  ├── Randomized soal dari pool besar           │
+   │  ├── Proctoring opsional (webcam + screen)    │
+   │  └── Follow-up oral question dari AI agent    │
+   │      "Jelaskan kenapa kamu pilih useEffect     │
+   │       di sini, bukan useMemo?"                │
+   │                                              │
+   │  Output: Verified Skill Badge on-chain        │
+   │  "React — Intermediate ✓ (Score: 78/100)"    │
+   │  Badge ini di-mint sebagai cNFT               │
+   └──────────────────────────────────────────────┘
+```
+
+**Kategori test yang tersedia:**
+
+| Kategori | Contoh Skill | Metode Test |
+|----------|-------------|-------------|
+| **Programming** | React, Python, Solidity, SQL | Coding challenge + live debugging |
+| **Bahasa** | English, Mandarin, Japanese | Reading + writing + AI conversation test |
+| **Design** | Figma, UI/UX | Design challenge: "Redesign halaman ini dalam 30 menit" |
+| **Data** | Excel, SQL, Analytics | Dataset challenge: "Analisis data ini, buat insight" |
+| **Marketing** | SEO, Copywriting, Ads | Case study: "Buat strategi untuk brand X" |
+| **Soft Skills** | Communication, Problem Solving | AI behavioral interview + scenario-based |
+
+#### Layer 2: Portfolio & Work Sample Verification (AI Agent Review)
+
+Bukan cuma lihat portfolio ada — tapi **AI agent analisis kualitas:**
+
+```
+Seeker upload portfolio: "Saya buat website e-commerce"
+                │
+                ▼
+   ┌─── AI PORTFOLIO ANALYZER ───────────────────┐
+   │                                              │
+   │  🔎 Yang dicek AI:                           │
+   │                                              │
+   │  1. Code Quality (jika ada GitHub link)       │
+   │     → Analyze: clean code, best practices,   │
+   │       commit history (apakah memang dia yang  │
+   │       code, atau fork orang lain?)            │
+   │     → Red flag: repo di-fork, commit cuma 1,  │
+   │       code quality tidak konsisten            │
+   │                                              │
+   │  2. Design Quality (jika ada Figma/Dribbble)  │
+   │     → Analyze: consistency, UX patterns,      │
+   │       responsiveness, accessibility           │
+   │     → Red flag: semua project mirip template  │
+   │                                              │
+   │  3. Live Project Check                        │
+   │     → Cek apakah URL masih live               │
+   │     → Analyze: performance, teknologi yang    │
+   │       dipakai (cocok dengan claim?)           │
+   │     → Red flag: website pakai WordPress tapi  │
+   │       claim "Expert React Developer"          │
+   │                                              │
+   │  4. Cross-reference                           │
+   │     → Cocokkan skill di CV dengan portfolio   │
+   │     → "Claim expert Python tapi semua project │
+   │       pakai JavaScript" → flag mismatch       │
+   │                                              │
+   │  Output: Portfolio Credibility Score (0-100)  │
+   │  + Detail breakdown per project               │
+   └──────────────────────────────────────────────┘
+```
+
+#### Layer 3: Credential Verification (On-Chain via Program 3)
+
+Verifikasi formal dari institusi penerbit:
+
+```
+Tipe Credential:
+│
+├── 🎓 Pendidikan
+│   ├── Ijazah universitas → verified via API kampus / PopCard
+│   ├── Transkrip nilai → hash on-chain, detail off-chain
+│   └── Sertifikat bootcamp (Hacktiv8, Binar, dll)
+│       → Issuer register di hyreMe → issue credential on-chain
+│
+├── 📜 Sertifikasi Profesional
+│   ├── Google Certificates, AWS, Azure → API verification
+│   ├── TOEFL/IELTS → Score verified via issuer API
+│   └── Sertifikasi industri (PMP, CFA, dll)
+│       → Manual verify + hash on-chain
+│
+├── 🏆 Platform Credentials (Earned di hyreMe)
+│   ├── Skill assessment results → otomatis on-chain
+│   ├── Completed contracts → otomatis dari Program 5
+│   └── Endorsements dari employer → otomatis dari Program 2
+│
+└── 🔗 External Platform Import
+    ├── GitHub stats (contributions, stars, languages)
+    ├── LeetCode / HackerRank ranking
+    ├── Kaggle competitions
+    └── Stack Overflow reputation
+```
+
+#### Layer 4: Proof of Work History (On-Chain Track Record)
+
+Skill dibuktikan oleh **riwayat kerja nyata di hyreMe** — ini yang paling powerful:
+
+```
+Seeker selesaikan 5 project React di hyreMe
+                │
+                ▼
+   Otomatis tercatat on-chain (Program 5):
+   ├── Project 1: E-commerce (React) — Rating 4.8 ⭐
+   ├── Project 2: Dashboard (React + TypeScript) — Rating 4.5 ⭐
+   ├── Project 3: Mobile app (React Native) — Rating 5.0 ⭐
+   ├── Project 4: Landing page (React) — Rating 4.7 ⭐
+   └── Project 5: SaaS platform (React) — Rating 4.9 ⭐
+                │
+                ▼
+   AI agent calculate:
+   ├── "5 completed React projects, avg rating 4.78"
+   ├── "Consistent delivery, on-time rate 100%"
+   └── Conclusion: "React — Expert ✓ (Proven by Work)"
+                │
+                ▼
+   Ini TIDAK BISA di-fake karena:
+   ├── Setiap project = real contract + real employer
+   ├── Rating dari employer (bukan self-reported)
+   ├── Record immutable on-chain
+   └── AI cross-check: deliverables vs skills used
+```
+
+**Ini adalah moat terbesar hyreMe:** Semakin lama seeker di platform, semakin kuat proof of skill mereka.
+
+#### Layer 5: Peer & Employer Endorsement (On-Chain Social Proof)
+
+Seperti LinkedIn endorsement, tapi **on-chain dan weighted:**
+
+```
+Endorsement System:
+│
+├── Employer Endorsement (Bobot: Tinggi)
+│   → Recruiter/HR yang pernah hire seeker bisa endorse skill
+│   → "Saya confirm: [Nama] excellent di React"
+│   → Di-sign dengan wallet employer → on-chain, immutable
+│   → Bobot lebih tinggi karena employer = orang yang kerja langsung
+│
+├── Peer Endorsement (Bobot: Sedang)
+│   → Sesama pekerja yang pernah 1 project bisa endorse
+│   → Hanya bisa endorse orang yang pernah 1 kontrak
+│   → Mencegah endorsement palsu antar teman
+│
+└── Skill Staking (Bobot: Validasi)
+    → Seeker "stake" reputasi mereka di skill tertentu
+    → Jika employer rate rendah di skill yang di-stake
+      → Reputation score turun lebih banyak
+    → Ini membuat seeker hanya claim skill yang benar-benar dikuasai
+    → "Berani stake reputasi = berani dibuktikan"
+```
+
+#### Bagaimana 5 Layer Bekerja Bersama — Skill Confidence Score
+
+```
+Profil Seeker: Budi — "React Expert"
+
+┌─────────────────────────────────────────────────────────┐
+│  SKILL: React                                            │
+│                                                          │
+│  ✅ Layer 1: Skill Assessment — Score 85/100 (Expert)    │
+│  ✅ Layer 2: Portfolio — 3 live projects analyzed by AI  │
+│              GitHub: 200+ commits, clean code pattern    │
+│  ✅ Layer 3: Credential — Google Frontend Certificate    │
+│              Hacktiv8 Bootcamp Graduate (verified)       │
+│  ✅ Layer 4: Work History — 5 completed React contracts  │
+│              Avg rating 4.78, 100% on-time               │
+│  ✅ Layer 5: Endorsements — 3 employer, 5 peer           │
+│                                                          │
+│  ═══════════════════════════════════════════              │
+│  SKILL CONFIDENCE SCORE: 94/100 ████████████████░░ 94%  │
+│  VERIFICATION LEVEL: ⭐⭐⭐⭐⭐ PROVEN EXPERT              │
+│  ═══════════════════════════════════════════              │
+│                                                          │
+│  Badge: "React Expert — Verified & Proven ✓"             │
+│  (Soulbound cNFT on-chain)                               │
+└─────────────────────────────────────────────────────────┘
+
+vs.
+
+┌─────────────────────────────────────────────────────────┐
+│  SKILL: React                                            │
+│                                                          │
+│  ❌ Layer 1: Belum test                                  │
+│  ❌ Layer 2: Tidak ada portfolio                         │
+│  ❌ Layer 3: Tidak ada sertifikasi                       │
+│  ❌ Layer 4: Belum ada kontrak di hyreMe                 │
+│  ❌ Layer 5: Tidak ada endorsement                       │
+│                                                          │
+│  ═══════════════════════════════════════════              │
+│  SKILL CONFIDENCE SCORE: 5/100 █░░░░░░░░░░░░░░░░░ 5%   │
+│  VERIFICATION LEVEL: ⚠️ SELF-REPORTED (Unverified)       │
+│  ═══════════════════════════════════════════              │
+│                                                          │
+│  Badge: "React — Self-Reported ⚠️"                       │
+│  (No on-chain proof)                                     │
+└─────────────────────────────────────────────────────────┘
+```
+
+**HR Agent akan prioritaskan kandidat dengan Confidence Score tinggi.** Self-reported skill tidak di-reject, tapi ranking-nya lebih rendah.
+
+#### Confidence Score Formula
+
+```
+Skill Confidence Score (0-100) =
+
+  Assessment Score (0-30)    → max 30 poin dari skill test
++ Portfolio Score (0-15)     → max 15 poin dari AI portfolio review
++ Credential Score (0-15)   → max 15 poin dari verified certificates
++ Work History Score (0-25)  → max 25 poin dari completed contracts
++ Endorsement Score (0-15)  → max 15 poin dari employer/peer endorsements
+─────────────────────────────
+= Total: 0-100
+
+Tier:
+  90-100 → ⭐⭐⭐⭐⭐ Proven Expert (semua layer verified)
+  70-89  → ⭐⭐⭐⭐  Verified Professional
+  50-69  → ⭐⭐⭐   Assessed (test passed, building track record)
+  20-49  → ⭐⭐    Partially Verified (some proof)
+  0-19   → ⭐     Self-Reported (no verification)
+```
+
+#### Pitch: Jawaban untuk Pertanyaan Juri
+
+> **Juri: "Bagaimana kalian tahu skill di CV itu benar? Orang bisa bohong."**
+
+**Jawaban:**
+*"Di platform lain, skill itu self-reported — siapa pun bisa tulis 'Expert React' tanpa bukti. Di hyreMe, setiap skill punya Confidence Score 0-100 yang dihitung dari 5 layer verifikasi: AI skill test adaptif, analisis portfolio oleh AI, sertifikasi on-chain yang terverifikasi, riwayat kerja nyata di platform, dan endorsement dari employer sebelumnya. Kandidat dengan score 94 jelas berbeda dari yang score 5. HR Agent otomatis prioritaskan yang sudah proven — bukan yang paling bagus mengarang CV."*
+
+---
+
 ### Revenue Streams
 
 | # | Revenue Stream | Model | Target Customer | Est. Revenue Potential |
